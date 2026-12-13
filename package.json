@@ -1,6 +1,6 @@
 {
   "name": "@huakirax/omp-perplexity-read",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OMP extension: public web pages in the read tool go through the Perplexity Context API; local files stay on native read.",
   "license": "MIT",
   "author": {

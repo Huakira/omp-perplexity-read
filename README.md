@@ -30,11 +30,11 @@ PERPLEXITY_API_KEY=pplx-...
 | 本地路径、`skill://`、`mcp://`、PDF/图片、`:raw` | 原生 `read` |
 | URL 带用户信息、签名参数，或 `fetch.enabled: false` | 原生 `read` |
 
-输出上限 300 行 / 50 KiB，超出时末尾提示下一页的 `path:N-` 选择器。
+输出上限 1000 行 / 200 KiB，超出时末尾提示下一页的 `path:N-` 选择器。API 请求超时为 120 秒，客户端超时为 130 秒；响应大小上限为 16 MiB。
 
 ## 已知限制
 
-- 一次调用只抓一个 URL。`read` 的 `;` 多路径列表整体交给原生 `read`，不走 Perplexity。
+- 用 `;` 分隔最多 10 个公开网页 URL，可一次交给 Perplexity 抓取。混合本地路径、特殊 URL 或超过 10 个路径时，整体交给原生 `read`。每个网页分别报告结果或错误。
 - 缓存命中时 `metadata.origin` 是 `cached`，正文可能不是最新的；需要最新内容就传 `live: true`。
 
 ## 许可
