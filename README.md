@@ -16,6 +16,8 @@ omp plugin install @huakirax/omp-perplexity-read
 - Bearer token 默认从 `/opt/mcphub/client-token` 读取；可用 `OMP_MCPHUB_TOKEN_FILE` 或 `OMP_MCPHUB_TOKEN` 覆盖。
 - 不需要单独配置 Perplexity API Key；由 MCPHub 的 `webfetch` 服务器负责上游 keys 和回退。改完要开新会话才生效。
 
+- 单次抓取超时默认 12 秒；可用 `OMP_WEBFETCH_TIMEOUT_MS` 覆盖（毫秒）。改完要开新会话才生效。
+
 ## 行为
 
 | 输入 | 走哪里 |
@@ -26,13 +28,14 @@ omp plugin install @huakirax/omp-perplexity-read
 | 本地路径、`skill://`、`mcp://`、PDF/图片、`:raw` | 原生 `read` |
 | URL 带用户信息、签名参数，或 `fetch.enabled: false` | 原生 `read` |
 
-输出上限 1000 行 / 200 KiB，超出时末尾提示下一页的 `path:N-` 选择器。单次抓取超时 360 秒。
+输出上限 1000 行 / 200 KiB，超出时末尾提示下一页的 `path:N-` 选择器。单次抓取超时默认 12 秒。
 
 ## 并发与回退
 
 - 一次读取中用 `;` 分隔最多 10 个公开网页 URL，插件并行调用 MCPHub `fetch`；每个网页分别报告结果或错误。
 - Perplexity Context → Firecrawl → Bright Data 的回退、重试与响应清洗由 MCPHub 的 `webfetch` 服务器处理，插件只解析 `URL` / `Provider` / `Fetched` 头和 Markdown 正文。
 - 同一批要等最慢的页面抓完才一起返回。
+- MCPHub 的 `webfetch.options.timeout` 应不小于插件超时；否则 MCPHub 会先中断请求。
 
 ## 已知限制
 

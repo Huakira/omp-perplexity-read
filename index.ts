@@ -13,7 +13,13 @@ const MAX_OUTPUT_LINES = 1000;
 const PAGE_CACHE_SIZE = 4;
 const PAGE_CACHE_TTL_MS = 120_000;
 const MAX_URLS = 10;
-const FETCH_TIMEOUT_MS = 360_000;
+const DEFAULT_FETCH_TIMEOUT_MS = 12_000;
+const FETCH_TIMEOUT_MS = (() => {
+	const raw = process.env.OMP_WEBFETCH_TIMEOUT_MS?.trim();
+	if (!raw) return DEFAULT_FETCH_TIMEOUT_MS;
+	const parsed = Number(raw);
+	return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : DEFAULT_FETCH_TIMEOUT_MS;
+})();
 const NATIVE_FILE = /\.(?:pdf|docx?|pptx?|xlsx?|rtf|epub|ipynb|sqlite[23]?|db|jsonl?|xml|csv|svg|png|jpe?g|gif|webp|avif|mp[34]|webm|zip|jar|whl|gz|bz2|xz|zst|tar|7z|rar)(?::|$)/i;
 const CREDENTIAL_PARAM = /^(?:access[_-]?token|token|api[_-]?key|sig|signature|x-(?:amz|goog)-signature)$/i;
 
